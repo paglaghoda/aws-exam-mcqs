@@ -218,7 +218,7 @@
     if (A.mode === "practice") {
       primary = revealed
         ? `<button id="next">${isLast ? "Finish" : "Next question →"}</button>`
-        : `<button id="check" ${chosen.length === needed ? "" : "disabled"}>Check answer</button>`;
+        : `<span class="muted small">${multi ? `Pick ${needed - chosen.length} more` : "Pick an answer"}</span>`;
     } else {
       primary = isLast ? `<button id="submit">Submit exam</button>` : `<button id="next">Next →</button>`;
     }
@@ -271,7 +271,10 @@
     if (isMulti(q)) {
       c = c.includes(oi) ? c.filter((x) => x !== oi) : c.length < q.a.length ? [...c, oi] : [...c.slice(1), oi];
     } else c = [oi];
-    A.answers[id] = c; save(); viewSession();
+    A.answers[id] = c;
+    // Practice mode: grade as soon as enough options are picked (1, or 2 for "Choose TWO").
+    if (A.mode === "practice" && c.length === q.a.length) { A.revealed[id] = true; record(q, c); }
+    save(); viewSession();
   }
   function check() {
     const A = S.active, id = A.ids[A.idx], q = BYID[id];

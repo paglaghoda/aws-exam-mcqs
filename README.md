@@ -16,7 +16,7 @@ Scenario, direct and "Choose TWO" (multiple-response) questions, each with an ex
 ## Modes
 
 - **Full mock exam**: 65 questions, 90 minutes, weighted 16 / 19 / 22 / 8 like the real exam, flag-for-review, question navigator, estimated scaled score (pass 700) and a per-domain breakdown. Unseen questions are served first, so about 8 mock exams cover the whole bank.
-- **Quick quiz**: 10 to 30 questions with instant feedback.
+- **Quick quiz**: 10 to 30 questions; clicking an option instantly shows green or red with the explanation.
 - **Review my mistakes**: only questions you got wrong last time.
 - **Custom practice**: pick domains and topics, count, and timed or untimed.
 
