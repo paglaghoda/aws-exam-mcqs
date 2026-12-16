@@ -1,0 +1,1117 @@
+[
+{
+"d": 3,
+"t": "Frontend and mobile",
+"q": "A front-end team wants to build, deploy and host a full-stack web or mobile app with authentication and a backend, using a Git-based workflow. Which service should it use?",
+"o": [
+"AWS Amplify",
+"AWS Elastic Beanstalk",
+"Amazon Lightsail",
+"AWS Batch"
+],
+"a": [
+0
+],
+"e": "Amplify provides tools and hosting for full-stack web and mobile apps."
+},
+{
+"d": 3,
+"t": "Frontend and mobile",
+"q": "A mobile developer needs to test an app on hundreds of real Android and iOS devices hosted in the cloud. Which service should they use?",
+"o": [
+"AWS Device Farm",
+"AWS Amplify Studio",
+"Amazon WorkSpaces",
+"AWS IoT Core"
+],
+"a": [
+0
+],
+"e": "Device Farm tests apps on real physical devices in the AWS Cloud."
+},
+{
+"d": 3,
+"t": "IoT",
+"q": "A company wants millions of connected devices to securely send telemetry to the cloud using MQTT. Which service should it use?",
+"o": [
+"AWS IoT Core",
+"Amazon SQS",
+"AWS Direct Connect",
+"Amazon Kinesis Video Streams"
+],
+"a": [
+0
+],
+"e": "IoT Core connects devices to AWS securely and routes messages to other services."
+},
+{
+"d": 3,
+"t": "IoT",
+"q": "A factory needs devices to run Lambda functions and ML inference locally, even when disconnected from the cloud. Which service should it use?",
+"o": [
+"AWS IoT Greengrass",
+"AWS IoT Core only",
+"Amazon EC2",
+"AWS Outposts"
+],
+"a": [
+0
+],
+"e": "IoT Greengrass extends AWS to edge devices so they act locally on data."
+},
+{
+"d": 3,
+"t": "Hybrid",
+"q": "A company needs to run Amazon EC2 and Amazon EBS on premises because of very low-latency requirements to on-premises manufacturing systems. AWS should manage and support the hardware. Which option fits?",
+"o": [
+"AWS Outposts",
+"AWS Local Zones",
+"AWS Snowcone",
+"Amazon Lightsail"
+],
+"a": [
+0
+],
+"e": "Outposts racks and servers bring AWS infrastructure into your facility."
+},
+{
+"d": 3,
+"t": "Disaster recovery",
+"q": "A company wants to minimize downtime by continuously replicating on-premises servers to AWS so they can be recovered in minutes after a disaster. Which service should it use?",
+"o": [
+"AWS Elastic Disaster Recovery",
+"AWS Backup",
+"Amazon S3 Glacier",
+"AWS DataSync"
+],
+"a": [
+0
+],
+"e": "Elastic Disaster Recovery (AWS DRS) replicates servers continuously for fast, low-cost recovery."
+},
+{
+"d": 3,
+"t": "Disaster recovery",
+"q": "Which disaster recovery strategy keeps a scaled-down but fully functional copy of the production environment always running in another Region?",
+"o": [
+"Warm standby",
+"Backup and restore",
+"Pilot light",
+"Cold storage only"
+],
+"a": [
+0
+],
+"e": "Strategies from cheapest/slowest to most expensive/fastest: backup and restore, pilot light, warm standby, multi-site active/active."
+},
+{
+"d": 3,
+"t": "Disaster recovery",
+"q": "Which disaster recovery strategy has the LOWEST cost but the longest recovery time?",
+"o": [
+"Backup and restore",
+"Pilot light",
+"Warm standby",
+"Multi-site active/active"
+],
+"a": [
+0
+],
+"e": "Backup and restore needs the least running infrastructure but takes longest to recover."
+},
+{
+"d": 3,
+"t": "Compute services",
+"q": "A company wants recommendations for optimal EC2 instance types, EBS volumes and Lambda memory sizes based on actual utilization. Which service uses machine learning to provide this?",
+"o": [
+"AWS Compute Optimizer",
+"AWS Pricing Calculator",
+"AWS Config",
+"Amazon Inspector"
+],
+"a": [
+0
+],
+"e": "Compute Optimizer analyzes CloudWatch metrics and recommends rightsized resources."
+},
+{
+"d": 3,
+"t": "Compute services",
+"q": "Which TWO services are considered serverless compute options on AWS? (Choose TWO.)",
+"o": [
+"AWS Lambda",
+"AWS Fargate",
+"Amazon EC2 Dedicated Hosts",
+"Amazon Lightsail instances",
+"AWS Outposts"
+],
+"a": [
+0,
+1
+],
+"e": "Lambda and Fargate run code/containers without you managing servers."
+},
+{
+"d": 3,
+"t": "Storage comparison",
+"q": "Which storage option should be used for the boot (root) volume of an EC2 instance that must persist after the instance is stopped?",
+"o": [
+"Amazon EBS",
+"Amazon S3",
+"Amazon S3 Glacier",
+"Amazon EFS only"
+],
+"a": [
+0
+],
+"e": "EBS-backed root volumes persist across stop/start."
+},
+{
+"d": 3,
+"t": "Storage comparison",
+"q": "Which TWO storage services can be mounted as shared file systems by multiple instances at the same time? (Choose TWO.)",
+"o": [
+"Amazon EFS",
+"Amazon FSx",
+"Amazon S3 Glacier Deep Archive",
+"EC2 instance store",
+"Amazon EBS gp3 (standard attach)"
+],
+"a": [
+0,
+1
+],
+"e": "EFS and FSx are shared file systems. Standard EBS attaches to one instance (io1/io2 Multi-Attach is a niche exception)."
+},
+{
+"d": 3,
+"t": "Storage - S3",
+"q": "A company is charged for S3 storage. Which TWO factors affect Amazon S3 costs? (Choose TWO.)",
+"o": [
+"Storage class and amount of data stored",
+"Number of requests and data transferred out",
+"Number of IAM users",
+"Number of VPCs",
+"The bucket name length"
+],
+"a": [
+0,
+1
+],
+"e": "S3 charges for storage (by class), requests, data retrieval and data transfer out."
+},
+{
+"d": 3,
+"t": "Networking - VPC",
+"q": "Which TWO statements about subnets are correct? (Choose TWO.)",
+"o": [
+"A subnet resides in exactly one Availability Zone",
+"A VPC can span all AZs in a Region",
+"A subnet can span multiple Regions",
+"A VPC spans multiple Regions",
+"Subnets cannot have route tables"
+],
+"a": [
+0,
+1
+],
+"e": "VPCs are Regional and span all AZs; each subnet lives in a single AZ."
+},
+{
+"d": 3,
+"t": "Networking - hybrid",
+"q": "A company uses Direct Connect but wants a backup connection in case the Direct Connect link fails, at low cost. What should it add?",
+"o": [
+"AWS Site-to-Site VPN as a backup",
+"A second internet gateway",
+"Amazon CloudFront",
+"AWS Snowball"
+],
+"a": [
+0
+],
+"e": "A VPN over the internet is a common low-cost backup for Direct Connect."
+},
+{
+"d": 3,
+"t": "Edge services",
+"q": "A company serves private video content and wants only paying users to access files through CloudFront. Which feature should it use?",
+"o": [
+"CloudFront signed URLs or signed cookies",
+"S3 public bucket",
+"Route 53 weighted routing",
+"AWS Shield Advanced"
+],
+"a": [
+0
+],
+"e": "Signed URLs/cookies restrict access to private content."
+},
+{
+"d": 3,
+"t": "Databases",
+"q": "A company wants to migrate a relational database and reduce licensing costs from commercial engines. Which AWS database would be a common target?",
+"o": [
+"Amazon Aurora (MySQL- or PostgreSQL-compatible)",
+"Amazon Neptune",
+"Amazon ElastiCache",
+"Amazon Timestream"
+],
+"a": [
+0
+],
+"e": "Aurora offers commercial-grade performance at open-source engine cost."
+},
+{
+"d": 3,
+"t": "Analytics",
+"q": "A data team wants to clean and normalize data visually with over 250 prebuilt transformations without writing code. Which service should it use?",
+"o": [
+"AWS Glue DataBrew",
+"Amazon EMR",
+"Amazon Athena",
+"Amazon Redshift"
+],
+"a": [
+0
+],
+"e": "Glue DataBrew is a visual data preparation tool."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "Which layer of the AWS AI/ML stack offers pre-trained models through simple APIs, so developers can add capabilities such as image recognition or sentiment analysis without ML expertise?",
+"o": [
+"AI services such as Amazon Rekognition and Amazon Comprehend",
+"ML infrastructure such as EC2 GPU instances",
+"Building custom models from scratch in Amazon SageMaker AI",
+"AWS Direct Connect"
+],
+"a": [
+0
+],
+"e": "AWS AI services are pre-trained and API-driven. SageMaker AI is for building your own models, and raw GPU instances are the infrastructure layer."
+},
+{
+"d": 3,
+"t": "Application integration",
+"q": "An order processing system must ensure that each order message is processed exactly once and in the exact order it was sent. Which option should be used?",
+"o": [
+"Amazon SQS FIFO queue",
+"Amazon SQS standard queue",
+"Amazon SNS standard topic",
+"Amazon S3 event notifications"
+],
+"a": [
+0
+],
+"e": "FIFO queues guarantee ordering and exactly-once processing. Standard queues offer at-least-once, best-effort ordering."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "Which are the three fundamental drivers of cost on AWS?",
+"o": [
+"Compute, storage and outbound data transfer",
+"IAM users, Regions and support tickets",
+"Console logins, API calls and tags",
+"AMIs, key pairs and security groups"
+],
+"a": [
+0
+],
+"e": "Compute, storage and data transfer out are the primary cost drivers."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "Which type of data transfer is generally FREE on AWS?",
+"o": [
+"Inbound data transfer from the internet into AWS",
+"Outbound data transfer to the internet",
+"Data transfer between Regions",
+"Data transfer over Direct Connect ports"
+],
+"a": [
+0
+],
+"e": "Data transfer IN from the internet is generally free; data out to the internet and between Regions is charged."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "Data transfer between EC2 instances in the same Availability Zone using private IP addresses is:",
+"o": [
+"Free",
+"Charged per GB at the internet rate",
+"Charged per instance per hour",
+"Billed only on Sundays"
+],
+"a": [
+0
+],
+"e": "Same-AZ private IP traffic is free. Cross-AZ traffic is charged per GB in each direction."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "Which statement about EC2 On-Demand billing for Linux instances is correct?",
+"o": [
+"Billed per second, with a 60-second minimum",
+"Billed per day",
+"Billed per year",
+"Free for the first month"
+],
+"a": [
+0
+],
+"e": "Linux and Windows On-Demand instances are billed per second with a one-minute minimum (some OSs bill hourly)."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "A company stops an EBS-backed EC2 instance. What is it still charged for?",
+"o": [
+"The attached EBS volumes",
+"The instance's compute hours",
+"Nothing at all",
+"Data transfer in"
+],
+"a": [
+0
+],
+"e": "Stopped instances incur no compute charges, but EBS storage (and any public IPv4/Elastic IP) is still billed."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "Which pricing option offers the deepest discount but can be interrupted when AWS needs the capacity back?",
+"o": [
+"Spot Instances",
+"Reserved Instances",
+"Savings Plans",
+"Dedicated Hosts"
+],
+"a": [
+0
+],
+"e": "Spot offers up to 90% off but with a two-minute interruption notice."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "Which Savings Plan applies to EC2, AWS Fargate and AWS Lambda usage regardless of instance family, size, Region or OS?",
+"o": [
+"Compute Savings Plans",
+"EC2 Instance Savings Plans",
+"Standard Reserved Instances",
+"Convertible Reserved Instances"
+],
+"a": [
+0
+],
+"e": "Compute Savings Plans are the most flexible. EC2 Instance Savings Plans give a bigger discount but are locked to an instance family in a Region."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "A company commits to a specific instance family in a single Region for 3 years to get the highest Savings Plan discount. Which option is this?",
+"o": [
+"EC2 Instance Savings Plans",
+"Compute Savings Plans",
+"Spot Fleet",
+"On-Demand Capacity Reservations"
+],
+"a": [
+0
+],
+"e": "EC2 Instance Savings Plans provide up to 72% off for a committed instance family in a Region."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "Which TWO factors increase the discount of a Reserved Instance or Savings Plan? (Choose TWO.)",
+"o": [
+"Choosing a 3-year term instead of 1-year",
+"Paying All Upfront instead of No Upfront",
+"Using more IAM users",
+"Choosing the Basic Support plan",
+"Using more Regions"
+],
+"a": [
+0,
+1
+],
+"e": "Longer terms and more upfront payment give larger discounts."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "A company has Reserved Instances it no longer needs. Where can it sell Standard RIs to other customers?",
+"o": [
+"Reserved Instance Marketplace",
+"AWS Marketplace for SaaS",
+"AWS Artifact",
+"AWS IQ"
+],
+"a": [
+0
+],
+"e": "Standard RIs can be listed on the EC2 Reserved Instance Marketplace."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "Which pricing model is used by AWS Lambda?",
+"o": [
+"Number of requests and duration of execution (GB-seconds)",
+"Monthly flat fee per function",
+"Per instance hour",
+"Per IAM user"
+],
+"a": [
+0
+],
+"e": "Lambda bills per request and per millisecond of compute, scaled by memory size."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "What is the cost of creating an Amazon VPC itself?",
+"o": [
+"There is no charge for the VPC, subnets or route tables, but components like NAT gateways are charged",
+"$10 per VPC per month",
+"Charged per subnet",
+"Charged per security group"
+],
+"a": [
+0
+],
+"e": "Basic VPC components are free; NAT gateways, VPN connections, public IPv4 addresses and some endpoints are charged."
+},
+{
+"d": 4,
+"t": "Free Tier",
+"q": "Which statement about the AWS Free Tier for new accounts (created after July 15, 2025) is correct?",
+"o": [
+"New customers get up to $200 in credits and can choose a free plan for up to 6 months, plus always-free offers",
+"Everything on AWS is free forever",
+"There is no free tier",
+"Only EC2 is free"
+],
+"a": [
+0
+],
+"e": "Since July 2025, new accounts get $100 on sign-up plus up to $100 more by completing activities, with a free plan lasting up to 6 months. Always-free offers like Lambda's 1 million requests per month still apply."
+},
+{
+"d": 4,
+"t": "Free Tier",
+"q": "Which is an example of an 'always free' offer?",
+"o": [
+"AWS Lambda: 1 million free requests per month",
+"Amazon EC2: unlimited instances",
+"Amazon Redshift: unlimited clusters",
+"AWS Shield Advanced: free forever"
+],
+"a": [
+0
+],
+"e": "Always-free offers do not expire, for example Lambda's 1M requests and DynamoDB's 25 GB of storage."
+},
+{
+"d": 4,
+"t": "Free Tier",
+"q": "How can a student avoid unexpected charges while learning on AWS?",
+"o": [
+"Set up AWS Budgets alerts and delete resources after use",
+"Share the account with friends",
+"Disable billing",
+"Use the root user only"
+],
+"a": [
+0
+],
+"e": "Budgets alerts and cleaning up resources prevent surprise bills."
+},
+{
+"d": 4,
+"t": "Billing tools",
+"q": "A company wants to visualize and analyze its AWS costs and usage over the past 12 months and forecast the next 12 months. Which tool should it use?",
+"o": [
+"AWS Cost Explorer",
+"AWS Pricing Calculator",
+"AWS Budgets",
+"AWS Artifact"
+],
+"a": [
+0
+],
+"e": "Cost Explorer shows historical spend and forecasts, with filtering by service, account and tag."
+},
+{
+"d": 4,
+"t": "Billing tools",
+"q": "A company wants to receive an alert when its monthly AWS spending is forecast to exceed $1,000. Which service should it use?",
+"o": [
+"AWS Budgets",
+"AWS Cost Explorer",
+"AWS Pricing Calculator",
+"AWS Organizations"
+],
+"a": [
+0
+],
+"e": "AWS Budgets sends alerts when actual or forecast cost or usage exceeds thresholds, and can trigger actions."
+},
+{
+"d": 4,
+"t": "Billing tools",
+"q": "Which tool provides the MOST detailed, line-item billing data, delivered to an S3 bucket for analysis with Athena or QuickSight?",
+"o": [
+"AWS Cost and Usage Reports / AWS Data Exports",
+"AWS Budgets",
+"AWS Health Dashboard",
+"AWS Trusted Advisor"
+],
+"a": [
+0
+],
+"e": "CUR (now delivered through Data Exports, including CUR 2.0) is the most granular billing dataset."
+},
+{
+"d": 4,
+"t": "Billing tools",
+"q": "A company wants to see costs broken down by project and department. What should it do?",
+"o": [
+"Apply and activate cost allocation tags",
+"Create more VPCs",
+"Use larger instances",
+"Enable Shield Advanced"
+],
+"a": [
+0
+],
+"e": "Tags such as Project=X, once activated as cost allocation tags, let you group costs in Cost Explorer and reports."
+},
+{
+"d": 4,
+"t": "Billing tools",
+"q": "Which tool estimates the cost of a planned architecture before any resources are deployed?",
+"o": [
+"AWS Pricing Calculator",
+"AWS Cost Explorer",
+"AWS Cost and Usage Report",
+"AWS Budgets"
+],
+"a": [
+0
+],
+"e": "The Pricing Calculator is for estimating; the others analyze actual spend."
+},
+{
+"d": 4,
+"t": "Billing tools",
+"q": "Which service automatically detects unusual spending patterns using machine learning and sends alerts?",
+"o": [
+"AWS Cost Anomaly Detection",
+"AWS Config",
+"Amazon GuardDuty",
+"AWS Artifact"
+],
+"a": [
+0
+],
+"e": "Cost Anomaly Detection, part of AWS Cost Management, monitors spend for anomalies."
+},
+{
+"d": 4,
+"t": "Billing tools",
+"q": "An organization wants to customize billing views and pricing for different business units or for resold accounts, without changing the actual AWS bill. Which service should it use?",
+"o": [
+"AWS Billing Conductor",
+"AWS Budgets",
+"AWS Pricing Calculator",
+"AWS Compute Optimizer"
+],
+"a": [
+0
+],
+"e": "Billing Conductor creates custom pro forma billing for showback and chargeback."
+},
+{
+"d": 4,
+"t": "Billing tools",
+"q": "Where can a user view the current month's charges and download invoices?",
+"o": [
+"The AWS Billing and Cost Management console",
+"AWS Systems Manager",
+"Amazon CloudWatch Logs",
+"AWS Artifact"
+],
+"a": [
+0
+],
+"e": "The Billing console shows bills, payments, invoices and credits."
+},
+{
+"d": 4,
+"t": "Billing tools",
+"q": "Which TWO are features of AWS Budgets? (Choose TWO.)",
+"o": [
+"Set custom cost and usage budgets",
+"Track Reserved Instance and Savings Plans utilization or coverage",
+"Scan EC2 instances for vulnerabilities",
+"Estimate costs for new architectures",
+"Store invoices for 50 years"
+],
+"a": [
+0,
+1
+],
+"e": "Budgets tracks cost, usage, RI/SP utilization and coverage with alerts and actions."
+},
+{
+"d": 4,
+"t": "Consolidated billing",
+"q": "Which TWO are benefits of consolidated billing in AWS Organizations? (Choose TWO.)",
+"o": [
+"One bill for multiple accounts",
+"Combined usage across accounts can reach volume pricing discounts sooner",
+"Free AWS Support for all accounts",
+"Automatic encryption of all resources",
+"Free data transfer between Regions"
+],
+"a": [
+0,
+1
+],
+"e": "Consolidated billing provides a single payment method and aggregates usage for volume tiers and shared RI/Savings Plan discounts."
+},
+{
+"d": 4,
+"t": "Consolidated billing",
+"q": "In AWS Organizations, which account pays the charges for all member accounts?",
+"o": [
+"The management (payer) account",
+"Each member account separately",
+"The newest account",
+"The AWS Partner"
+],
+"a": [
+0
+],
+"e": "The management account is responsible for paying all charges in the organization."
+},
+{
+"d": 4,
+"t": "Consolidated billing",
+"q": "A company has two accounts in the same organization. Account A has an unused Reserved Instance; account B runs a matching instance. What happens with consolidated billing?",
+"o": [
+"The RI discount can apply to account B's usage",
+"The RI is wasted",
+"Account B pays double",
+"Account A is charged a penalty"
+],
+"a": [
+0
+],
+"e": "RI and Savings Plans discounts are shared across the organization by default."
+},
+{
+"d": 4,
+"t": "Support plans",
+"q": "Which support plan is included free with every AWS account?",
+"o": [
+"Basic Support",
+"Developer Support",
+"Business Support+",
+"Enterprise Support"
+],
+"a": [
+0
+],
+"e": "Basic Support includes customer service for billing and account questions, documentation, re:Post, Health Dashboard and core Trusted Advisor checks."
+},
+{
+"d": 4,
+"t": "Support plans",
+"q": "Which support plan includes a designated Technical Account Manager (TAM)?",
+"o": [
+"Enterprise Support",
+"Basic Support",
+"Developer Support",
+"Business Support"
+],
+"a": [
+0
+],
+"e": "A designated TAM is part of Enterprise Support. Enterprise On-Ramp offered a pool of TAMs, and it is being folded into Enterprise during 2026."
+},
+{
+"d": 4,
+"t": "Support plans",
+"q": "A customer on the Basic Support plan has a technical question about configuring an EC2 instance. Which resource can they use?",
+"o": [
+"AWS re:Post, documentation and the Knowledge Center",
+"24/7 phone support from engineers",
+"A designated TAM",
+"The Concierge Support team"
+],
+"a": [
+0
+],
+"e": "Basic Support does not include technical support cases. Customers use self-service resources."
+},
+{
+"d": 4,
+"t": "Support plans",
+"q": "Which AWS Support team helps Enterprise customers with billing and account management questions, acting as a primary contact for non-technical issues?",
+"o": [
+"Concierge Support team",
+"AWS Trust & Safety",
+"AWS Professional Services",
+"AWS IQ experts"
+],
+"a": [
+0
+],
+"e": "The Concierge team is a billing and account expert team included with Enterprise-level support."
+},
+{
+"d": 4,
+"t": "Support plans",
+"q": "Which TWO features are included in Enterprise Support? (Choose TWO.)",
+"o": [
+"A designated Technical Account Manager",
+"15-minute response time for business-critical system down cases",
+"Free EC2 instances",
+"Unlimited free data transfer",
+"Free AWS Marketplace software"
+],
+"a": [
+0,
+1
+],
+"e": "Enterprise Support includes a designated TAM, 15-minute critical response, Concierge, and Infrastructure Event Management."
+},
+{
+"d": 4,
+"t": "Support plans",
+"q": "What is the minimum plan that provides access to the FULL set of AWS Trusted Advisor checks?",
+"o": [
+"Business Support (Business Support+)",
+"Basic Support",
+"Developer Support",
+"There is no plan with full checks"
+],
+"a": [
+0
+],
+"e": "Business-level support and above unlock all Trusted Advisor checks and the Trusted Advisor API."
+},
+{
+"d": 4,
+"t": "Support plans",
+"q": "A company wants AWS architecture and operational guidance for a major product launch, including real-time support during the event. Which offering helps?",
+"o": [
+"Infrastructure Event Management (included with Enterprise Support)",
+"AWS Artifact",
+"AWS Free Tier",
+"AWS Pricing Calculator"
+],
+"a": [
+0
+],
+"e": "Infrastructure Event Management provides planning and real-time support for launches and migrations."
+},
+{
+"d": 4,
+"t": "Support plans",
+"q": "AWS announced changes to its support plans taking effect January 1, 2027. Which plans are being replaced for commercial Regions?",
+"o": [
+"Developer, Business and Enterprise On-Ramp",
+"Basic and Enterprise",
+"Only Basic",
+"None"
+],
+"a": [
+0
+],
+"e": "Developer and Business move to Business Support+, and Enterprise On-Ramp customers move to Enterprise Support. Basic and Enterprise remain. The CLF-C02 exam may still use the older plan names."
+},
+{
+"d": 4,
+"t": "Support plans",
+"q": "A company needs 24/7 phone, chat and email access to AWS Support engineers for production workloads at the lowest cost. Which plan should it choose?",
+"o": [
+"Business Support (Business Support+ from 2027)",
+"Basic Support",
+"Developer Support",
+"Enterprise Support"
+],
+"a": [
+0
+],
+"e": "Developer Support only offered business-hours email. Business-level support was the cheapest with 24/7 phone and chat."
+},
+{
+"d": 4,
+"t": "Support plans",
+"q": "Which feature is available to ALL AWS customers, including Basic Support?",
+"o": [
+"AWS Health Dashboard: your account health",
+"Technical Account Manager",
+"Concierge support",
+"Infrastructure Event Management"
+],
+"a": [
+0
+],
+"e": "The Health Dashboard, documentation, whitepapers, re:Post and core Trusted Advisor checks are available to all."
+},
+{
+"d": 4,
+"t": "Partners and marketplace",
+"q": "A company wants to buy a third-party firewall appliance as an AMI and pay through its AWS bill. Where should it look?",
+"o": [
+"AWS Marketplace",
+"AWS Artifact",
+"AWS Organizations",
+"AWS Knowledge Center"
+],
+"a": [
+0
+],
+"e": "AWS Marketplace is a curated catalog of third-party software, data and services billed through AWS."
+},
+{
+"d": 4,
+"t": "Partners and marketplace",
+"q": "A company needs help from a certified consulting firm to design and migrate its workloads to AWS. Which resource should it use?",
+"o": [
+"AWS Partner Network (AWS Partners)",
+"AWS Marketplace AMIs",
+"AWS Trusted Advisor",
+"AWS Health Dashboard"
+],
+"a": [
+0
+],
+"e": "The AWS Partner Network includes consulting and technology partners with AWS validations."
+},
+{
+"d": 4,
+"t": "Partners and marketplace",
+"q": "Which team of AWS experts can be engaged directly to help customers achieve specific outcomes, such as a large-scale migration, through paid engagements?",
+"o": [
+"AWS Professional Services",
+"AWS Trust & Safety",
+"AWS Concierge",
+"AWS re:Post moderators"
+],
+"a": [
+0
+],
+"e": "AWS Professional Services is a global team of experts that works with customers and partners."
+},
+{
+"d": 4,
+"t": "Partners and marketplace",
+"q": "Which program provides startups with AWS credits, technical support and training?",
+"o": [
+"AWS Activate",
+"AWS Migration Acceleration Program",
+"AWS IQ",
+"AWS Artifact"
+],
+"a": [
+0
+],
+"e": "AWS Activate offers credits and resources for startups."
+},
+{
+"d": 4,
+"t": "Partners and marketplace",
+"q": "Which resource offers free digital training courses and learning plans for AWS certifications?",
+"o": [
+"AWS Skill Builder",
+"AWS Marketplace",
+"AWS Professional Services",
+"AWS Budgets"
+],
+"a": [
+0
+],
+"e": "AWS Skill Builder has free and subscription courses, labs and practice exams."
+},
+{
+"d": 4,
+"t": "Partners and marketplace",
+"q": "Which pricing models are offered by sellers in AWS Marketplace? (Choose TWO.)",
+"o": [
+"Free trials and hourly pricing",
+"Annual contracts or bring your own license",
+"Only perpetual licenses by mail",
+"Paying by fax only",
+"Payment only in physical cash"
+],
+"a": [
+0,
+1
+],
+"e": "Marketplace supports free, hourly, monthly, annual, contract and BYOL pricing."
+},
+{
+"d": 4,
+"t": "Support resources",
+"q": "Where can a customer find reference architectures, diagrams and best practice documents for workloads on AWS?",
+"o": [
+"AWS Architecture Center and AWS whitepapers",
+"AWS Cost Explorer",
+"AWS Budgets",
+"AWS Artifact"
+],
+"a": [
+0
+],
+"e": "The Architecture Center offers reference architectures, patterns and Well-Architected guidance."
+},
+{
+"d": 4,
+"t": "Support resources",
+"q": "Where should a customer look for prescriptive guidance, patterns and strategies for migration and modernization written by AWS experts?",
+"o": [
+"AWS Prescriptive Guidance",
+"AWS Marketplace",
+"AWS Health Dashboard",
+"AWS Budgets"
+],
+"a": [
+0
+],
+"e": "AWS Prescriptive Guidance provides time-tested strategies, guides and patterns."
+},
+{
+"d": 4,
+"t": "Support resources",
+"q": "A company wants to automate its response to account-specific AWS Health events, such as scheduled EC2 retirement. Which service can it use with AWS Health?",
+"o": [
+"Amazon EventBridge",
+"AWS Pricing Calculator",
+"AWS Artifact",
+"Amazon Polly"
+],
+"a": [
+0
+],
+"e": "AWS Health events are published to EventBridge, which can trigger automated actions."
+},
+{
+"d": 4,
+"t": "Support resources",
+"q": "Where can a customer open a technical support case if they have a paid support plan?",
+"o": [
+"AWS Support Center in the console",
+"AWS Marketplace",
+"AWS Artifact",
+"AWS IQ"
+],
+"a": [
+0
+],
+"e": "Support cases are created in the Support Center."
+},
+{
+"d": 4,
+"t": "Support resources",
+"q": "Which statement about AWS Trusted Advisor is correct?",
+"o": [
+"It inspects your AWS environment and recommends ways to save money, improve performance and close security gaps",
+"It is a human consultant",
+"It only works on premises",
+"It writes application code"
+],
+"a": [
+0
+],
+"e": "Trusted Advisor is an automated best-practice checker."
+},
+{
+"d": 4,
+"t": "Cost optimization",
+"q": "A company runs development EC2 instances only during business hours. What is the SIMPLEST way to reduce cost?",
+"o": [
+"Stop instances outside business hours with a scheduler",
+"Buy 3-year Reserved Instances",
+"Use Dedicated Hosts",
+"Move to a bigger instance"
+],
+"a": [
+0
+],
+"e": "Stopping instances when not needed removes compute charges; RIs suit 24/7 workloads."
+},
+{
+"d": 4,
+"t": "Cost optimization",
+"q": "A company has a mix of steady 24/7 workloads and unpredictable short spikes. What is the MOST cost-effective purchasing strategy?",
+"o": [
+"Savings Plans for the baseline and On-Demand or Spot for spikes",
+"On-Demand for everything",
+"Spot for everything, including databases",
+"Dedicated Hosts for everything"
+],
+"a": [
+0
+],
+"e": "Cover predictable baseline with commitments and use flexible options for variable load."
+},
+{
+"d": 4,
+"t": "Cost optimization",
+"q": "Which tool can recommend the purchase of Savings Plans based on past usage?",
+"o": [
+"AWS Cost Explorer (Savings Plans recommendations)",
+"AWS Artifact",
+"AWS Shield",
+"Amazon Macie"
+],
+"a": [
+0
+],
+"e": "Cost Explorer analyzes usage and recommends Savings Plans and RI purchases."
+},
+{
+"d": 4,
+"t": "Cost optimization",
+"q": "Which TWO actions reduce Amazon S3 storage costs? (Choose TWO.)",
+"o": [
+"Use S3 Lifecycle rules to move old data to Glacier classes",
+"Use S3 Intelligent-Tiering for unpredictable access patterns",
+"Enable versioning and keep every version forever",
+"Store everything in S3 Standard",
+"Turn on Transfer Acceleration for all uploads"
+],
+"a": [
+0,
+1
+],
+"e": "Lifecycle transitions and Intelligent-Tiering lower costs; unbounded versioning and Transfer Acceleration add cost."
+},
+{
+"d": 4,
+"t": "Cost optimization",
+"q": "A company notices it pays for unattached EBS volumes and idle Elastic IP addresses. Which tool can identify these automatically?",
+"o": [
+"AWS Trusted Advisor cost optimization checks",
+"AWS Artifact",
+"Amazon Inspector",
+"AWS Shield"
+],
+"a": [
+0
+],
+"e": "Trusted Advisor flags idle resources such as unassociated Elastic IPs, underutilized EBS volumes and idle load balancers."
+}
+]

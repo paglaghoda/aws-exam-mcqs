@@ -1,0 +1,897 @@
+[
+{
+"d": 2,
+"t": "Shared responsibility",
+"q": "A company stores sensitive files in Amazon S3. A misconfigured bucket policy makes the files public and they are leaked. Under the shared responsibility model, who is responsible?",
+"o": [
+"AWS, because S3 is an AWS service",
+"The customer, because access configuration is security IN the cloud",
+"Both equally",
+"The internet service provider"
+],
+"a": [
+1
+],
+"e": "Bucket policies and access settings are configured by the customer, so misconfiguration is the customer's responsibility."
+},
+{
+"d": 2,
+"t": "Shared responsibility",
+"q": "Which responsibility does AWS have for Amazon DynamoDB?",
+"o": [
+"Choosing which IAM users can read a table",
+"Operating, patching and scaling the underlying infrastructure",
+"Encrypting the customer's data in the client application",
+"Designing the table's partition key"
+],
+"a": [
+1
+],
+"e": "DynamoDB is fully managed: AWS runs the infrastructure; customers manage access, data and table design."
+},
+{
+"d": 2,
+"t": "Shared responsibility",
+"q": "For AWS Fargate tasks, who patches the underlying host operating system?",
+"o": [
+"The customer",
+"AWS",
+"Docker Inc.",
+"The container image author"
+],
+"a": [
+1
+],
+"e": "With Fargate, AWS manages the hosts. The customer is still responsible for the container images and application code."
+},
+{
+"d": 2,
+"t": "Shared responsibility",
+"q": "Which item is ALWAYS the customer's responsibility, regardless of the AWS service used?",
+"o": [
+"Physical security",
+"Customer data and who can access it",
+"Hypervisor maintenance",
+"Network hardware"
+],
+"a": [
+1
+],
+"e": "Customers always own their data and identity/access decisions, whichever service they use."
+},
+{
+"d": 2,
+"t": "IAM",
+"q": "A company wants to require MFA before an IAM user can stop production EC2 instances. How can this be done?",
+"o": [
+"Add a condition aws:MultiFactorAuthPresent to the IAM policy",
+"Enable Shield Advanced",
+"Use AWS Budgets",
+"Use a network ACL"
+],
+"a": [
+0
+],
+"e": "IAM policy conditions can require that the request was authenticated with MFA."
+},
+{
+"d": 2,
+"t": "IAM",
+"q": "Which is the BEST practice for long-term access keys?",
+"o": [
+"Never rotate them",
+"Prefer temporary credentials, and rotate any long-term keys regularly",
+"Embed them in mobile apps",
+"Share them via email"
+],
+"a": [
+1
+],
+"e": "AWS recommends temporary credentials (roles, Identity Center) and regular rotation for any remaining long-term keys."
+},
+{
+"d": 2,
+"t": "IAM",
+"q": "A company wants to limit the maximum permissions that an IAM user or role can ever receive from identity-based policies, for delegated administrators. Which feature should it use?",
+"o": [
+"Permissions boundaries",
+"Security groups",
+"AWS WAF",
+"IAM groups"
+],
+"a": [
+0
+],
+"e": "A permissions boundary sets the maximum permissions an identity-based policy can grant to a user or role."
+},
+{
+"d": 2,
+"t": "IAM",
+"q": "Which statement about SCPs and IAM policies is correct?",
+"o": [
+"SCPs grant permissions to users",
+"An action must be allowed by both the SCP and the IAM policy to be permitted",
+"SCPs apply only to the management account",
+"IAM policies override SCPs"
+],
+"a": [
+1
+],
+"e": "SCPs set guardrails; the effective permission is the intersection of what the SCP allows and what IAM grants."
+},
+{
+"d": 2,
+"t": "IAM",
+"q": "A developer is building an app that calls AWS APIs from a script on their laptop. Which access method is MOST appropriate?",
+"o": [
+"Root user access keys",
+"AWS CLI or SDK with short-term credentials from IAM Identity Center",
+"Console password typed into the script",
+"Making the resources public"
+],
+"a": [
+1
+],
+"e": "Short-term credentials via Identity Center (aws sso login) avoid long-lived keys."
+},
+{
+"d": 2,
+"t": "Encryption",
+"q": "A company wants an audit trail of every time an encryption key was used. Which combination provides this?",
+"o": [
+"AWS KMS with AWS CloudTrail",
+"Amazon S3 with Amazon Macie",
+"AWS WAF with Shield",
+"Amazon Inspector with Config"
+],
+"a": [
+0
+],
+"e": "KMS API calls such as Decrypt and Encrypt are logged in CloudTrail."
+},
+{
+"d": 2,
+"t": "Encryption",
+"q": "Which service can automatically rotate customer managed KMS keys?",
+"o": [
+"AWS KMS (automatic key rotation)",
+"AWS Certificate Manager",
+"Amazon Inspector",
+"AWS Artifact"
+],
+"a": [
+0
+],
+"e": "KMS supports automatic rotation of customer managed symmetric keys on a configurable schedule."
+},
+{
+"d": 2,
+"t": "Encryption",
+"q": "Which statement about client-side encryption is TRUE?",
+"o": [
+"AWS encrypts data after it arrives",
+"The customer encrypts data before sending it to AWS and manages the process",
+"It is not possible with S3",
+"It requires Shield Advanced"
+],
+"a": [
+1
+],
+"e": "With client-side encryption the customer encrypts the data before upload, so AWS only stores ciphertext."
+},
+{
+"d": 2,
+"t": "Threat detection",
+"q": "Which services can send findings to AWS Security Hub? (Choose TWO.)",
+"o": [
+"Amazon GuardDuty",
+"Amazon Inspector",
+"AWS Pricing Calculator",
+"AWS Budgets",
+"Amazon Polly"
+],
+"a": [
+0,
+1
+],
+"e": "Security Hub integrates GuardDuty, Inspector, Macie, IAM Access Analyzer, Firewall Manager and partner products."
+},
+{
+"d": 2,
+"t": "Threat detection",
+"q": "A company wants to know if any S3 bucket contains credit card numbers. Which service should it enable?",
+"o": [
+"Amazon Macie",
+"Amazon GuardDuty",
+"AWS Shield",
+"AWS Config"
+],
+"a": [
+0
+],
+"e": "Macie uses managed data identifiers to detect financial data, PII and credentials in S3."
+},
+{
+"d": 2,
+"t": "Threat detection",
+"q": "Does Amazon GuardDuty require installing agents on EC2 instances to analyze VPC Flow Logs and CloudTrail events?",
+"o": [
+"Yes, an agent is mandatory",
+"No, it analyzes these data sources without agents",
+"Only for Windows",
+"Only for Lambda"
+],
+"a": [
+1
+],
+"e": "GuardDuty's foundational data sources need no agents. An optional agent adds runtime monitoring."
+},
+{
+"d": 2,
+"t": "Network protection",
+"q": "Which TWO services help protect an application from DDoS attacks? (Choose TWO.)",
+"o": [
+"AWS Shield",
+"Amazon CloudFront",
+"Amazon Macie",
+"AWS Artifact",
+"AWS Audit Manager"
+],
+"a": [
+0,
+1
+],
+"e": "Shield provides DDoS protection, and CloudFront absorbs traffic at edge locations. WAF and Route 53 also help."
+},
+{
+"d": 2,
+"t": "Network protection",
+"q": "An Application Load Balancer is receiving a flood of HTTP requests that look legitimate but come from a botnet. Which service is BEST to filter layer 7 traffic?",
+"o": [
+"AWS WAF",
+"Network ACLs",
+"AWS Shield Standard alone",
+"Amazon Inspector"
+],
+"a": [
+0
+],
+"e": "WAF filters application layer (layer 7) traffic with rate-based rules and Bot Control."
+},
+{
+"d": 2,
+"t": "Compliance",
+"q": "Which AWS service evaluates resources against conformance packs, such as a pack for HIPAA best practices?",
+"o": [
+"AWS Config",
+"AWS Artifact",
+"Amazon Macie",
+"AWS Shield"
+],
+"a": [
+0
+],
+"e": "Config conformance packs are collections of Config rules and remediation actions for a standard."
+},
+{
+"d": 2,
+"t": "Compliance",
+"q": "A government agency must use AWS infrastructure designed for US government regulatory requirements such as FedRAMP High and ITAR. What should it use?",
+"o": [
+"AWS GovCloud (US) Regions",
+"Any AWS Local Zone",
+"AWS Wavelength",
+"AWS Outposts only"
+],
+"a": [
+0
+],
+"e": "AWS GovCloud (US) is isolated Regions for sensitive US government workloads."
+},
+{
+"d": 2,
+"t": "Logging and monitoring",
+"q": "A company wants to automatically remediate non-compliant resources, such as re-enabling encryption on an S3 bucket when Config detects it is off. What can it use?",
+"o": [
+"AWS Config rules with remediation actions using Systems Manager Automation",
+"AWS Artifact",
+"AWS Pricing Calculator",
+"Amazon Polly"
+],
+"a": [
+0
+],
+"e": "Config can trigger Systems Manager Automation documents to remediate non-compliant resources."
+},
+{
+"d": 2,
+"t": "Logging and monitoring",
+"q": "A company with AWS Organizations wants one CloudTrail configuration that logs all accounts to a central S3 bucket. What should it create?",
+"o": [
+"An organization trail",
+"A separate trail in every Region manually",
+"A Config aggregator only",
+"A VPC Flow Log"
+],
+"a": [
+0
+],
+"e": "An organization trail logs events for all accounts in the organization."
+},
+{
+"d": 2,
+"t": "Security governance",
+"q": "Which service provides a dashboard of Control Tower guardrail compliance across all enrolled accounts?",
+"o": [
+"AWS Control Tower",
+"AWS Budgets",
+"Amazon Inspector",
+"AWS Shield"
+],
+"a": [
+0
+],
+"e": "Control Tower shows control (guardrail) compliance for the landing zone's accounts."
+},
+{
+"d": 2,
+"t": "Security governance",
+"q": "What is the purpose of a detective control in AWS Control Tower?",
+"o": [
+"To prevent an action from occurring",
+"To detect non-compliance after resources are created, often using AWS Config rules",
+"To encrypt data",
+"To grant permissions"
+],
+"a": [
+1
+],
+"e": "Preventive controls (SCPs) block actions; detective controls (Config rules) detect violations."
+},
+{
+"d": 2,
+"t": "Data protection",
+"q": "A company needs centralized, policy-based backups across EC2, EBS, RDS, DynamoDB and EFS with immutable vault locks to protect against ransomware. Which service should it use?",
+"o": [
+"AWS Backup",
+"Amazon S3 Glacier only",
+"AWS DataSync",
+"AWS Storage Gateway"
+],
+"a": [
+0
+],
+"e": "AWS Backup centralizes backup policies, and Backup Vault Lock makes backups immutable."
+},
+{
+"d": 2,
+"t": "Data protection",
+"q": "Which feature can a company use to make an Amazon EBS snapshot recoverable for a period after accidental deletion?",
+"o": [
+"Recycle Bin for EBS snapshots",
+"S3 Transfer Acceleration",
+"IAM Access Analyzer",
+"Amazon Macie"
+],
+"a": [
+0
+],
+"e": "Recycle Bin retains deleted EBS snapshots and AMIs for a set period so they can be restored."
+},
+{
+"d": 2,
+"t": "Security resources",
+"q": "Which AWS forum lets customers ask technical questions and get answers from the community and AWS experts?",
+"o": [
+"AWS re:Post",
+"AWS Artifact",
+"AWS Marketplace",
+"AWS Health Dashboard"
+],
+"a": [
+0
+],
+"e": "AWS re:Post is the community-driven Q&A service that replaced the AWS Forums."
+},
+{
+"d": 2,
+"t": "Security resources",
+"q": "Which tool provides prescriptive guidance through prebuilt security best-practice checks against your AWS environment, such as the AWS Foundational Security Best Practices standard?",
+"o": [
+"AWS Security Hub",
+"AWS Artifact",
+"AWS Pricing Calculator",
+"Amazon Lightsail"
+],
+"a": [
+0
+],
+"e": "Security Hub CSPM runs automated checks against security standards."
+},
+{
+"d": 2,
+"t": "Cognito",
+"q": "An app needs to give signed-in users temporary AWS credentials to upload photos directly to S3. Which Cognito feature provides this?",
+"o": [
+"Identity pools",
+"User pools",
+"Cognito Sync",
+"Hosted UI themes"
+],
+"a": [
+0
+],
+"e": "Cognito identity pools exchange tokens for temporary AWS credentials via STS."
+},
+{
+"d": 2,
+"t": "Security groups vs NACLs",
+"q": "Which TWO statements about default security groups and network ACLs are correct? (Choose TWO.)",
+"o": [
+"A new custom security group allows no inbound traffic by default",
+"The default network ACL allows all inbound and outbound traffic",
+"Security groups deny all outbound traffic by default",
+"Network ACLs are stateful",
+"A custom NACL allows all traffic by default"
+],
+"a": [
+0,
+1
+],
+"e": "Custom security groups start with no inbound rules and allow all outbound. The default NACL allows all traffic; a new custom NACL denies all until rules are added."
+},
+{
+"d": 3,
+"t": "EC2",
+"q": "Which AWS service provides resizable virtual servers in the cloud?",
+"o": [
+"Amazon EC2",
+"Amazon S3",
+"AWS Lambda",
+"Amazon RDS"
+],
+"a": [
+0
+],
+"e": "Amazon Elastic Compute Cloud (EC2) provides virtual servers called instances."
+},
+{
+"d": 3,
+"t": "EC2",
+"q": "Which EC2 instance family is BEST for compute-bound applications such as batch processing, media transcoding and high-performance web servers?",
+"o": [
+"Compute optimized (C family)",
+"Memory optimized (R family)",
+"Storage optimized (I family)",
+"Accelerated computing (P family)"
+],
+"a": [
+0
+],
+"e": "C-family instances have a high ratio of vCPU to memory for compute-intensive workloads."
+},
+{
+"d": 3,
+"t": "EC2",
+"q": "A company runs an in-memory database that needs a large amount of RAM. Which instance family should it choose?",
+"o": [
+"Memory optimized (R or X family)",
+"Compute optimized (C family)",
+"General purpose (T family)",
+"Storage optimized (D family)"
+],
+"a": [
+0
+],
+"e": "Memory optimized instances deliver fast performance for workloads that process large data sets in memory."
+},
+{
+"d": 3,
+"t": "EC2",
+"q": "Which instance family is designed for workloads needing high sequential read/write access to very large data sets on local storage, such as data warehousing?",
+"o": [
+"Storage optimized",
+"General purpose",
+"Memory optimized",
+"Compute optimized"
+],
+"a": [
+0
+],
+"e": "Storage optimized (I, D, H) instances provide high local disk throughput and IOPS."
+},
+{
+"d": 3,
+"t": "EC2",
+"q": "A machine learning team needs GPUs to train deep learning models. Which EC2 instance family is appropriate?",
+"o": [
+"Accelerated computing (P or G family)",
+"Memory optimized",
+"Storage optimized",
+"General purpose T family"
+],
+"a": [
+0
+],
+"e": "Accelerated computing instances use GPUs or other hardware accelerators (e.g., Trainium, Inferentia)."
+},
+{
+"d": 3,
+"t": "EC2",
+"q": "Which instance family offers a balance of compute, memory and networking and is suitable for web servers and code repositories?",
+"o": [
+"General purpose (M, T families)",
+"Compute optimized",
+"Storage optimized",
+"Accelerated computing"
+],
+"a": [
+0
+],
+"e": "General purpose instances provide balanced resources for a wide range of workloads."
+},
+{
+"d": 3,
+"t": "EC2 pricing",
+"q": "A company has a steady-state workload that will run 24/7 for the next three years. Which option offers the LARGEST discount compared to On-Demand while allowing it to change instance families?",
+"o": [
+"Compute Savings Plans",
+"Spot Instances",
+"On-Demand Instances",
+"Dedicated Hosts on-demand"
+],
+"a": [
+0
+],
+"e": "Compute Savings Plans give up to about 66% off in exchange for a 1- or 3-year spend commitment and apply across instance families, Regions, Fargate and Lambda."
+},
+{
+"d": 3,
+"t": "EC2 pricing",
+"q": "A company runs fault-tolerant batch jobs that can be interrupted and restarted at any time. Which EC2 purchasing option is MOST cost-effective?",
+"o": [
+"Spot Instances",
+"On-Demand Instances",
+"Reserved Instances",
+"Dedicated Instances"
+],
+"a": [
+0
+],
+"e": "Spot Instances use spare capacity at up to 90% off but can be reclaimed with a two-minute warning."
+},
+{
+"d": 3,
+"t": "EC2 pricing",
+"q": "A developer needs an instance for an unpredictable short-term test that cannot be interrupted. Which pricing option should they use?",
+"o": [
+"On-Demand",
+"Spot",
+"3-year Reserved Instance",
+"Savings Plan"
+],
+"a": [
+0
+],
+"e": "On-Demand has no commitment and no interruption, ideal for short, unpredictable workloads."
+},
+{
+"d": 3,
+"t": "EC2 pricing",
+"q": "A company must use its existing per-socket software licenses and needs visibility into the physical cores of the server. Which EC2 option is required?",
+"o": [
+"Dedicated Hosts",
+"Dedicated Instances",
+"Spot Instances",
+"Shared tenancy On-Demand"
+],
+"a": [
+0
+],
+"e": "Dedicated Hosts give a physical server with visibility into sockets and cores for BYOL."
+},
+{
+"d": 3,
+"t": "EC2 pricing",
+"q": "What is the difference between Dedicated Instances and Dedicated Hosts?",
+"o": [
+"Dedicated Instances run on single-tenant hardware but without host-level visibility or control; Dedicated Hosts give control over the physical server",
+"They are identical",
+"Dedicated Hosts are shared with other customers",
+"Dedicated Instances are always cheaper than Spot"
+],
+"a": [
+0
+],
+"e": "Both are single-tenant, but only Dedicated Hosts expose sockets/cores and allow instance placement control."
+},
+{
+"d": 3,
+"t": "EC2 pricing",
+"q": "A company needs to guarantee EC2 capacity in a specific Availability Zone for a planned event, without a long-term commitment. Which option should it use?",
+"o": [
+"On-Demand Capacity Reservations",
+"Spot Instances",
+"Savings Plans",
+"Spot Fleet"
+],
+"a": [
+0
+],
+"e": "On-Demand Capacity Reservations reserve capacity in a specific AZ for any duration."
+},
+{
+"d": 3,
+"t": "EC2 pricing",
+"q": "Which TWO payment options are available for Reserved Instances? (Choose TWO.)",
+"o": [
+"All Upfront",
+"Partial Upfront",
+"Pay after 5 years",
+"Pay per request",
+"Free for students"
+],
+"a": [
+0,
+1
+],
+"e": "RIs and Savings Plans can be bought with All Upfront, Partial Upfront or No Upfront payment."
+},
+{
+"d": 3,
+"t": "EC2",
+"q": "What is an Amazon Machine Image (AMI)?",
+"o": [
+"A template that contains the OS, configuration and software used to launch an instance",
+"A backup of an S3 bucket",
+"An IAM policy",
+"A type of load balancer"
+],
+"a": [
+0
+],
+"e": "An AMI provides the information required to launch an instance, including the root volume template."
+},
+{
+"d": 3,
+"t": "EC2",
+"q": "Which EC2 feature lets you run a script automatically when an instance first launches, for example to install a web server?",
+"o": [
+"User data",
+"Instance metadata only",
+"Elastic IP",
+"Placement group"
+],
+"a": [
+0
+],
+"e": "User data scripts run at first boot to bootstrap instances."
+},
+{
+"d": 3,
+"t": "EC2",
+"q": "A company needs a static public IPv4 address that can be remapped to another instance if the first fails. What should it use?",
+"o": [
+"Elastic IP address",
+"Private IP address",
+"Auto-assigned public IP",
+"Route table"
+],
+"a": [
+0
+],
+"e": "Elastic IPs are static public IPv4 addresses you can move between instances. AWS charges for all public IPv4 addresses."
+},
+{
+"d": 3,
+"t": "EC2",
+"q": "What are EC2 key pairs used for?",
+"o": [
+"Securely logging in to instances using SSH or retrieving Windows passwords",
+"Encrypting S3 buckets",
+"Signing API calls",
+"Paying bills"
+],
+"a": [
+0
+],
+"e": "Key pairs (public/private keys) prove identity when connecting to instances."
+},
+{
+"d": 3,
+"t": "Auto Scaling",
+"q": "Which service automatically adjusts the number of EC2 instances based on demand?",
+"o": [
+"Amazon EC2 Auto Scaling",
+"Elastic Load Balancing",
+"AWS Elastic Beanstalk only",
+"Amazon CloudFront"
+],
+"a": [
+0
+],
+"e": "EC2 Auto Scaling adds or removes instances to maintain performance and reduce costs."
+},
+{
+"d": 3,
+"t": "Auto Scaling",
+"q": "An Auto Scaling group has minimum 2, desired 4 and maximum 10 instances. An instance fails a health check. What happens?",
+"o": [
+"Auto Scaling replaces it to maintain the desired capacity",
+"Nothing until an administrator acts",
+"The group shrinks to 2",
+"The group grows to 10"
+],
+"a": [
+0
+],
+"e": "Auto Scaling replaces unhealthy instances to maintain desired capacity, providing self-healing."
+},
+{
+"d": 3,
+"t": "Auto Scaling",
+"q": "Which scaling policy keeps a metric, such as average CPU utilization, close to a target value like 50%?",
+"o": [
+"Target tracking scaling",
+"Scheduled scaling",
+"Manual scaling",
+"Step scaling only by time"
+],
+"a": [
+0
+],
+"e": "Target tracking automatically adjusts capacity to keep the chosen metric at the target."
+},
+{
+"d": 3,
+"t": "Auto Scaling",
+"q": "An application's traffic spikes every Monday at 9 AM. Which scaling approach is BEST to prepare capacity in advance?",
+"o": [
+"Scheduled scaling or predictive scaling",
+"Manual scaling after users complain",
+"Shield Advanced",
+"Use a larger NAT gateway"
+],
+"a": [
+0
+],
+"e": "Scheduled scaling adds capacity at known times; predictive scaling forecasts recurring patterns."
+},
+{
+"d": 3,
+"t": "Load balancing",
+"q": "Which Elastic Load Balancing type operates at layer 7 and can route requests based on URL path or host header?",
+"o": [
+"Application Load Balancer",
+"Network Load Balancer",
+"Gateway Load Balancer",
+"Classic Load Balancer only"
+],
+"a": [
+0
+],
+"e": "ALBs understand HTTP/HTTPS and support path-based and host-based routing."
+},
+{
+"d": 3,
+"t": "Load balancing",
+"q": "A gaming company needs to handle millions of TCP/UDP requests per second with ultra-low latency and static IP addresses per AZ. Which load balancer should it use?",
+"o": [
+"Network Load Balancer",
+"Application Load Balancer",
+"Gateway Load Balancer",
+"Amazon Route 53"
+],
+"a": [
+0
+],
+"e": "NLBs operate at layer 4, handle extreme throughput with low latency and support static IPs."
+},
+{
+"d": 3,
+"t": "Load balancing",
+"q": "A company wants to deploy and scale third-party virtual firewall appliances transparently in the traffic path. Which load balancer is designed for this?",
+"o": [
+"Gateway Load Balancer",
+"Application Load Balancer",
+"Network Load Balancer",
+"Classic Load Balancer"
+],
+"a": [
+0
+],
+"e": "Gateway Load Balancers deploy, scale and manage third-party virtual appliances like firewalls and IDS/IPS."
+},
+{
+"d": 3,
+"t": "Load balancing",
+"q": "Which TWO are benefits of Elastic Load Balancing? (Choose TWO.)",
+"o": [
+"Distributes traffic across multiple targets in multiple AZs",
+"Performs health checks and routes only to healthy targets",
+"Encrypts EBS volumes",
+"Stores session data permanently",
+"Replaces the need for IAM"
+],
+"a": [
+0,
+1
+],
+"e": "ELB spreads load across AZs and stops sending traffic to unhealthy targets."
+},
+{
+"d": 3,
+"t": "Lambda",
+"q": "Which compute service runs code in response to events without provisioning servers and charges only for compute time used?",
+"o": [
+"AWS Lambda",
+"Amazon EC2",
+"Amazon Lightsail",
+"AWS Outposts"
+],
+"a": [
+0
+],
+"e": "Lambda is serverless: you pay per request and per millisecond of execution."
+},
+{
+"d": 3,
+"t": "Lambda",
+"q": "What is the maximum execution time for a single AWS Lambda function invocation?",
+"o": [
+"15 minutes",
+"1 hour",
+"24 hours",
+"Unlimited"
+],
+"a": [
+0
+],
+"e": "Lambda functions can run for up to 900 seconds (15 minutes). Longer jobs fit better on ECS, Batch or Step Functions."
+},
+{
+"d": 3,
+"t": "Lambda",
+"q": "A company wants to automatically create a thumbnail every time an image is uploaded to an S3 bucket. What is the MOST operationally efficient solution?",
+"o": [
+"Configure an S3 event notification to invoke a Lambda function",
+"Run a cron job on an EC2 instance every minute",
+"Ask users to email images",
+"Use AWS Snowball"
+],
+"a": [
+0
+],
+"e": "S3 events triggering Lambda is a classic serverless, event-driven pattern."
+},
+{
+"d": 3,
+"t": "Containers",
+"q": "Which service is a fully managed container orchestration service that is AWS-native and integrates deeply with AWS services?",
+"o": [
+"Amazon Elastic Container Service (Amazon ECS)",
+"Amazon EKS",
+"Amazon ECR",
+"AWS Batch"
+],
+"a": [
+0
+],
+"e": "ECS is AWS's own container orchestrator. EKS runs Kubernetes."
+},
+{
+"d": 3,
+"t": "Containers",
+"q": "A company already uses Kubernetes on premises and wants a managed Kubernetes control plane on AWS. Which service should it use?",
+"o": [
+"Amazon EKS",
+"Amazon ECS",
+"AWS Lambda",
+"Amazon Lightsail"
+],
+"a": [
+0
+],
+"e": "Amazon Elastic Kubernetes Service runs upstream Kubernetes with a managed control plane."
+}
+]

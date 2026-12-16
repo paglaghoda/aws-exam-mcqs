@@ -1,0 +1,126 @@
+[
+{
+"d": 1,
+"t": "Benefits of cloud",
+"q": "A company's on-premises servers run at 15% average utilization because they were sized for rare peaks. Which TWO cloud benefits would MOST improve this situation? (Choose TWO.)",
+"o": [
+"Stop guessing capacity",
+"Trade fixed expense for variable expense",
+"Go global in minutes",
+"Increase the number of data centers",
+"Use dedicated hardware"
+],
+"a": [
+0,
+1
+],
+"e": "Scaling with demand and paying only for what is used eliminate the cost of idle peak capacity."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "Which of the following is charged by the hour (or partial hour) even when no traffic passes through it?",
+"o": [
+"A NAT gateway",
+"An internet gateway",
+"A security group",
+"An IAM role"
+],
+"a": [
+0
+],
+"e": "NAT gateways are billed per hour plus per GB processed. Internet gateways, security groups and IAM are free."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "Since February 2024, how does AWS charge for public IPv4 addresses?",
+"o": [
+"All public IPv4 addresses are charged per hour, whether attached or idle",
+"They are always free",
+"Only idle Elastic IPs are charged",
+"Only IPv6 addresses are charged"
+],
+"a": [
+0
+],
+"e": "AWS charges a small hourly fee for every public IPv4 address, in use or not. IPv6 addresses are free."
+},
+{
+"d": 4,
+"t": "Pricing models",
+"q": "What does Amazon DynamoDB on-demand capacity mode charge for?",
+"o": [
+"Per read and write request, with no capacity planning",
+"A fixed monthly fee per table",
+"Per EC2 instance hour",
+"Nothing; DynamoDB is free"
+],
+"a": [
+0
+],
+"e": "On-demand mode bills per request. Provisioned mode bills for configured read and write capacity units."
+},
+{
+"d": 4,
+"t": "Billing tools",
+"q": "A finance team wants a single place with recommendations to lower costs across accounts, such as rightsizing, idle resource deletion and Savings Plans purchases, with estimated savings. Which feature should it use?",
+"o": [
+"Cost Optimization Hub",
+"AWS Artifact",
+"AWS Health Dashboard",
+"AWS Systems Manager Patch Manager"
+],
+"a": [
+0
+],
+"e": "Cost Optimization Hub consolidates cost-saving recommendations across accounts and Regions and quantifies estimated savings."
+},
+{
+"d": 4,
+"t": "Billing tools",
+"q": "Which TWO statements about cost allocation tags are correct? (Choose TWO.)",
+"o": [
+"They must be activated in the Billing console before they appear in cost reports",
+"There are AWS-generated tags and user-defined tags",
+"They encrypt resources",
+"They are required to launch EC2 instances",
+"They automatically reduce prices"
+],
+"a": [
+0,
+1
+],
+"e": "Both AWS-generated (e.g., aws:createdBy) and user-defined tags must be activated to be used for cost allocation."
+},
+{
+"d": 4,
+"t": "Support plans",
+"q": "Which response time applies to production system down cases under Business-level support?",
+"o": [
+"Less than 1 hour",
+"Less than 15 minutes",
+"Less than 24 hours",
+"Less than 7 days"
+],
+"a": [
+0
+],
+"e": "Business Support targets < 1 hour for production system down. Enterprise targets < 15 minutes for business-critical system down."
+},
+{
+"d": 4,
+"t": "Partners and marketplace",
+"q": "Which of the following is TRUE about AWS Marketplace?",
+"o": [
+"Software purchases can be consolidated on the AWS bill",
+"Only AWS-built software is sold",
+"It replaces the AWS Partner Network",
+"It hosts AWS compliance reports"
+],
+"a": [
+0
+],
+"e": "Marketplace purchases appear on your AWS bill, which simplifies procurement."
+}
+]

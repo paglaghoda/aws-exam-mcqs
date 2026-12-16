@@ -1,0 +1,906 @@
+[
+{
+"d": 3,
+"t": "Networking - VPC",
+"q": "Instances in a private subnet need to download software updates from the internet but must not accept inbound connections from the internet. What should be used?",
+"o": [
+"A NAT gateway in a public subnet",
+"An internet gateway attached directly to the private subnet",
+"A VPC peering connection",
+"An Elastic IP on each instance"
+],
+"a": [
+0
+],
+"e": "A NAT gateway allows outbound-only internet access for private resources."
+},
+{
+"d": 3,
+"t": "Networking - VPC",
+"q": "Which component allows communication between a VPC and the internet?",
+"o": [
+"Internet gateway",
+"Virtual private gateway",
+"Customer gateway",
+"Transit gateway attachment to on premises"
+],
+"a": [
+0
+],
+"e": "An internet gateway is a horizontally scaled, redundant VPC component for internet access."
+},
+{
+"d": 3,
+"t": "Networking - VPC",
+"q": "Two VPCs need to communicate privately using private IP addresses as if they were on the same network. Which simple option connects exactly two VPCs?",
+"o": [
+"VPC peering",
+"Internet gateway",
+"NAT gateway",
+"Amazon CloudFront"
+],
+"a": [
+0
+],
+"e": "VPC peering connects two VPCs privately. It is not transitive."
+},
+{
+"d": 3,
+"t": "Networking - VPC",
+"q": "A company has 50 VPCs and several on-premises networks and wants a hub-and-spoke model to connect them all. Which service should it use?",
+"o": [
+"AWS Transit Gateway",
+"VPC peering between every pair",
+"Internet gateways",
+"Amazon Route 53"
+],
+"a": [
+0
+],
+"e": "Transit Gateway acts as a central hub connecting VPCs and on-premises networks."
+},
+{
+"d": 3,
+"t": "Networking - hybrid",
+"q": "A company needs a dedicated private network connection from its data center to AWS with consistent bandwidth that does not traverse the public internet. Which service should it use?",
+"o": [
+"AWS Direct Connect",
+"AWS Site-to-Site VPN",
+"Amazon CloudFront",
+"AWS Global Accelerator"
+],
+"a": [
+0
+],
+"e": "Direct Connect provides dedicated, private connectivity with consistent performance."
+},
+{
+"d": 3,
+"t": "Networking - hybrid",
+"q": "A company needs an encrypted connection from its office to a VPC quickly and at low cost over the internet. Which service should it use?",
+"o": [
+"AWS Site-to-Site VPN",
+"AWS Direct Connect",
+"AWS Snowball",
+"VPC peering"
+],
+"a": [
+0
+],
+"e": "Site-to-Site VPN creates IPsec tunnels over the internet and can be set up in minutes."
+},
+{
+"d": 3,
+"t": "Networking - hybrid",
+"q": "Remote employees need to securely connect from their laptops to resources in a VPC. Which service is designed for this?",
+"o": [
+"AWS Client VPN",
+"AWS Direct Connect",
+"AWS Transit Gateway only",
+"Amazon Route 53 Resolver"
+],
+"a": [
+0
+],
+"e": "AWS Client VPN is a managed OpenVPN-based service for individual users."
+},
+{
+"d": 3,
+"t": "Networking - hybrid",
+"q": "Which statement comparing Direct Connect and Site-to-Site VPN is correct?",
+"o": [
+"Direct Connect is a private dedicated link; VPN runs encrypted over the public internet",
+"VPN is always faster than Direct Connect",
+"Direct Connect is set up in minutes",
+"VPN does not use encryption"
+],
+"a": [
+0
+],
+"e": "Direct Connect takes longer to provision but offers consistent private connectivity. VPN is quick but internet-dependent."
+},
+{
+"d": 3,
+"t": "Networking - DNS",
+"q": "Which AWS service is a highly available and scalable DNS web service that can also register domain names?",
+"o": [
+"Amazon Route 53",
+"Amazon CloudFront",
+"AWS Global Accelerator",
+"Elastic Load Balancing"
+],
+"a": [
+0
+],
+"e": "Route 53 provides DNS, domain registration and health checks."
+},
+{
+"d": 3,
+"t": "Networking - DNS",
+"q": "A company wants Route 53 to send users to the Region that gives them the lowest network latency. Which routing policy should it use?",
+"o": [
+"Latency-based routing",
+"Simple routing",
+"Weighted routing",
+"Failover routing"
+],
+"a": [
+0
+],
+"e": "Latency routing returns the endpoint with the lowest latency for the user."
+},
+{
+"d": 3,
+"t": "Networking - DNS",
+"q": "A company wants to send 10% of traffic to a new version of its application and 90% to the old version using DNS. Which Route 53 routing policy should it use?",
+"o": [
+"Weighted routing",
+"Geolocation routing",
+"Failover routing",
+"Simple routing"
+],
+"a": [
+0
+],
+"e": "Weighted routing splits traffic by assigned weights, useful for canary releases."
+},
+{
+"d": 3,
+"t": "Networking - DNS",
+"q": "Which Route 53 routing policy directs traffic to a standby site when health checks show the primary site is unhealthy?",
+"o": [
+"Failover routing",
+"Weighted routing",
+"Latency routing",
+"Multivalue answer routing"
+],
+"a": [
+0
+],
+"e": "Failover routing supports active-passive disaster recovery."
+},
+{
+"d": 3,
+"t": "Networking - DNS",
+"q": "A company must show content in French to users located in France for legal reasons. Which Route 53 routing policy fits BEST?",
+"o": [
+"Geolocation routing",
+"Latency routing",
+"Weighted routing",
+"Simple routing"
+],
+"a": [
+0
+],
+"e": "Geolocation routing answers based on the user's location (country/continent)."
+},
+{
+"d": 3,
+"t": "Edge services",
+"q": "Which service is a content delivery network (CDN) that caches content at edge locations to reduce latency?",
+"o": [
+"Amazon CloudFront",
+"AWS Global Accelerator",
+"Amazon Route 53",
+"AWS Direct Connect"
+],
+"a": [
+0
+],
+"e": "CloudFront delivers static and dynamic content from edge locations."
+},
+{
+"d": 3,
+"t": "Edge services",
+"q": "A company has a non-HTTP gaming application using UDP and wants to improve global performance with two static anycast IP addresses routing over the AWS network. Which service should it use?",
+"o": [
+"AWS Global Accelerator",
+"Amazon CloudFront",
+"Amazon S3 Transfer Acceleration",
+"AWS Direct Connect"
+],
+"a": [
+0
+],
+"e": "Global Accelerator improves availability and performance for TCP/UDP using static anycast IPs. CloudFront is for cacheable HTTP content."
+},
+{
+"d": 3,
+"t": "Edge services",
+"q": "Which TWO are benefits of Amazon CloudFront? (Choose TWO.)",
+"o": [
+"Lower latency through caching at edge locations",
+"Reduced load on origin servers",
+"Automatic database backups",
+"Running EC2 instances at the edge",
+"Replacing IAM policies"
+],
+"a": [
+0,
+1
+],
+"e": "Caching at the edge reduces latency and origin load; CloudFront also integrates with Shield and WAF."
+},
+{
+"d": 3,
+"t": "Analytics",
+"q": "A company wants to run SQL queries directly on data stored in Amazon S3 without loading it into a database or managing servers, paying per query. Which service should it use?",
+"o": [
+"Amazon Athena",
+"Amazon Redshift provisioned",
+"Amazon RDS",
+"Amazon EMR on EC2 only"
+],
+"a": [
+0
+],
+"e": "Athena is serverless interactive SQL querying on S3, billed per data scanned."
+},
+{
+"d": 3,
+"t": "Analytics",
+"q": "Which serverless data integration service discovers, prepares and transforms data with ETL jobs and maintains a Data Catalog?",
+"o": [
+"AWS Glue",
+"Amazon Kinesis",
+"Amazon QuickSight",
+"AWS Batch"
+],
+"a": [
+0
+],
+"e": "AWS Glue crawls data sources, builds the Data Catalog and runs ETL jobs."
+},
+{
+"d": 3,
+"t": "Analytics",
+"q": "A company wants to process petabytes of data using Apache Spark and Hadoop on a managed cluster. Which service should it use?",
+"o": [
+"Amazon EMR",
+"Amazon Athena",
+"AWS Glue DataBrew",
+"Amazon QuickSight"
+],
+"a": [
+0
+],
+"e": "Amazon EMR runs big data frameworks like Spark, Hive and Presto."
+},
+{
+"d": 3,
+"t": "Analytics",
+"q": "A company needs to collect and process real-time clickstream data from millions of users as it arrives. Which service should it use?",
+"o": [
+"Amazon Kinesis Data Streams",
+"Amazon S3 Glacier",
+"AWS Snowball",
+"Amazon RDS"
+],
+"a": [
+0
+],
+"e": "Kinesis Data Streams ingests and processes real-time streaming data."
+},
+{
+"d": 3,
+"t": "Analytics",
+"q": "A company wants to load streaming data into Amazon S3, Redshift or OpenSearch with no code and no infrastructure to manage. Which service fits?",
+"o": [
+"Amazon Data Firehose",
+"Amazon SQS",
+"AWS Glue crawler",
+"Amazon EMR"
+],
+"a": [
+0
+],
+"e": "Amazon Data Firehose (formerly Kinesis Data Firehose) delivers streaming data to destinations automatically."
+},
+{
+"d": 3,
+"t": "Analytics",
+"q": "Business users want interactive dashboards and visualizations of company data, including natural-language questions. Which service should they use?",
+"o": [
+"Amazon QuickSight",
+"Amazon Athena",
+"AWS Glue",
+"Amazon Kinesis"
+],
+"a": [
+0
+],
+"e": "QuickSight is a serverless business intelligence (BI) service with ML-powered insights. It is now part of Amazon Quick Suite."
+},
+{
+"d": 3,
+"t": "Analytics",
+"q": "Which service makes it easy to deploy, operate and scale search and log analytics clusters, including dashboards?",
+"o": [
+"Amazon OpenSearch Service",
+"Amazon Kendra",
+"Amazon Redshift",
+"Amazon Neptune"
+],
+"a": [
+0
+],
+"e": "OpenSearch Service runs OpenSearch for full-text search, log analytics and observability."
+},
+{
+"d": 3,
+"t": "Analytics",
+"q": "A company wants to build a secure data lake on S3 quickly, with centralized fine-grained permissions for tables and columns. Which service should it use?",
+"o": [
+"AWS Lake Formation",
+"Amazon Macie",
+"AWS DataSync",
+"Amazon Data Firehose"
+],
+"a": [
+0
+],
+"e": "Lake Formation simplifies building and securing data lakes."
+},
+{
+"d": 3,
+"t": "Analytics",
+"q": "Which service lets a company create, scale and manage Apache Kafka clusters without operating the infrastructure?",
+"o": [
+"Amazon MSK (Managed Streaming for Apache Kafka)",
+"Amazon SQS",
+"Amazon MQ",
+"AWS Glue"
+],
+"a": [
+0
+],
+"e": "Amazon MSK is fully managed Apache Kafka."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "Which service lets data scientists build, train and deploy machine learning models at scale with fully managed infrastructure?",
+"o": [
+"Amazon SageMaker AI",
+"Amazon Rekognition",
+"Amazon Polly",
+"Amazon Lex"
+],
+"a": [
+0
+],
+"e": "SageMaker AI covers the full ML lifecycle: data prep, training, tuning and deployment."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "A company wants to build generative AI applications using foundation models from multiple providers through a single API, without managing infrastructure. Which service should it use?",
+"o": [
+"Amazon Bedrock",
+"Amazon Comprehend",
+"Amazon SageMaker Ground Truth",
+"Amazon Textract"
+],
+"a": [
+0
+],
+"e": "Amazon Bedrock provides serverless access to foundation models from Amazon, Anthropic, Meta and others."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "A company wants to identify objects, faces and inappropriate content in images and videos. Which service should it use?",
+"o": [
+"Amazon Rekognition",
+"Amazon Textract",
+"Amazon Transcribe",
+"Amazon Comprehend"
+],
+"a": [
+0
+],
+"e": "Rekognition analyzes images and video."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "A bank wants to extract text, handwriting and table data from scanned loan forms. Which service fits BEST?",
+"o": [
+"Amazon Textract",
+"Amazon Rekognition",
+"Amazon Polly",
+"Amazon Translate"
+],
+"a": [
+0
+],
+"e": "Textract goes beyond OCR to extract structured data from documents."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "A company wants to analyze customer reviews to determine sentiment and extract key phrases. Which service should it use?",
+"o": [
+"Amazon Comprehend",
+"Amazon Lex",
+"Amazon Polly",
+"Amazon Kendra"
+],
+"a": [
+0
+],
+"e": "Comprehend is a natural language processing (NLP) service for sentiment, entities and key phrases."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "Which service converts text into lifelike speech?",
+"o": [
+"Amazon Polly",
+"Amazon Transcribe",
+"Amazon Translate",
+"Amazon Lex"
+],
+"a": [
+0
+],
+"e": "Polly = text to speech. Transcribe = speech to text."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "A call center wants to convert recorded customer calls into text for analysis. Which service should it use?",
+"o": [
+"Amazon Transcribe",
+"Amazon Polly",
+"Amazon Textract",
+"Amazon Rekognition"
+],
+"a": [
+0
+],
+"e": "Transcribe provides automatic speech recognition (speech to text)."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "A company wants to build a conversational chatbot with voice and text interfaces using the same technology as Alexa. Which service should it use?",
+"o": [
+"Amazon Lex",
+"Amazon Polly",
+"Amazon Comprehend",
+"Amazon Translate"
+],
+"a": [
+0
+],
+"e": "Amazon Lex builds conversational interfaces (chatbots)."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "An e-commerce company wants real-time product recommendations for users without ML expertise. Which service should it use?",
+"o": [
+"Amazon Personalize",
+"Amazon Rekognition",
+"Amazon Kendra",
+"Amazon Textract"
+],
+"a": [
+0
+],
+"e": "Amazon Personalize builds recommendation systems using the same technology as Amazon.com."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "Employees need an intelligent enterprise search service that can answer natural-language questions across documents in SharePoint, S3 and other repositories. Which service fits?",
+"o": [
+"Amazon Kendra",
+"Amazon OpenSearch Service",
+"Amazon Athena",
+"Amazon Comprehend"
+],
+"a": [
+0
+],
+"e": "Kendra is an ML-powered enterprise search service."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "A company wants to translate its website content into 20 languages automatically. Which service should it use?",
+"o": [
+"Amazon Translate",
+"Amazon Transcribe",
+"Amazon Polly",
+"Amazon Lex"
+],
+"a": [
+0
+],
+"e": "Amazon Translate provides neural machine translation."
+},
+{
+"d": 3,
+"t": "Machine learning",
+"q": "Which generative AI assistant can answer questions about AWS, help write code and troubleshoot AWS resources from the console and IDE?",
+"o": [
+"Amazon Q Developer",
+"Amazon Lex",
+"AWS Trusted Advisor",
+"Amazon Polly"
+],
+"a": [
+0
+],
+"e": "Amazon Q Developer is a generative AI assistant for building and operating on AWS."
+},
+{
+"d": 3,
+"t": "Application integration",
+"q": "Which service is a fully managed message queue that decouples application components?",
+"o": [
+"Amazon SQS",
+"Amazon SNS",
+"Amazon EventBridge",
+"AWS Step Functions"
+],
+"a": [
+0
+],
+"e": "Simple Queue Service stores messages until consumers poll and process them."
+},
+{
+"d": 3,
+"t": "Application integration",
+"q": "A company wants to send the same message to many subscribers at once, such as email, SMS and Lambda functions. Which service uses a publish/subscribe model for this?",
+"o": [
+"Amazon SNS",
+"Amazon SQS",
+"AWS Glue",
+"Amazon Kinesis Data Streams"
+],
+"a": [
+0
+],
+"e": "Simple Notification Service pushes messages to multiple subscribers (fan-out)."
+},
+{
+"d": 3,
+"t": "Application integration",
+"q": "Which service is a serverless event bus that routes events from AWS services, SaaS applications and custom apps to targets based on rules?",
+"o": [
+"Amazon EventBridge",
+"Amazon SQS",
+"Amazon MQ",
+"AWS AppSync"
+],
+"a": [
+0
+],
+"e": "EventBridge enables event-driven architectures and also supports scheduled rules."
+},
+{
+"d": 3,
+"t": "Application integration",
+"q": "A company needs to coordinate multiple Lambda functions into a workflow with retries, branching and error handling, visualized as a state machine. Which service should it use?",
+"o": [
+"AWS Step Functions",
+"Amazon SQS",
+"Amazon SNS",
+"AWS CodePipeline"
+],
+"a": [
+0
+],
+"e": "Step Functions orchestrates serverless workflows."
+},
+{
+"d": 3,
+"t": "Application integration",
+"q": "Which service makes it easy to create, publish, secure and monitor REST, HTTP and WebSocket APIs at any scale?",
+"o": [
+"Amazon API Gateway",
+"Elastic Load Balancing",
+"Amazon CloudFront",
+"AWS AppSync only"
+],
+"a": [
+0
+],
+"e": "API Gateway is the front door for APIs, commonly in front of Lambda."
+},
+{
+"d": 3,
+"t": "Application integration",
+"q": "A company is migrating an application that uses Apache ActiveMQ and wants a managed message broker without rewriting code. Which service should it use?",
+"o": [
+"Amazon MQ",
+"Amazon SQS",
+"Amazon SNS",
+"Amazon Kinesis"
+],
+"a": [
+0
+],
+"e": "Amazon MQ is a managed broker for ActiveMQ and RabbitMQ, supporting standard protocols."
+},
+{
+"d": 3,
+"t": "Application integration",
+"q": "Which service provides a managed GraphQL API that can combine data from multiple sources?",
+"o": [
+"AWS AppSync",
+"Amazon API Gateway REST",
+"Amazon SQS",
+"Amazon Athena"
+],
+"a": [
+0
+],
+"e": "AppSync creates serverless GraphQL and Pub/Sub APIs."
+},
+{
+"d": 3,
+"t": "Application integration",
+"q": "An application must send transactional and marketing emails at scale. Which service should it use?",
+"o": [
+"Amazon Simple Email Service (Amazon SES)",
+"Amazon SNS SMS",
+"Amazon WorkMail",
+"Amazon Connect"
+],
+"a": [
+0
+],
+"e": "SES is a cloud email sending service."
+},
+{
+"d": 3,
+"t": "Customer engagement",
+"q": "A company wants to set up a cloud-based contact center with voice and chat, paying per minute of use. Which service should it use?",
+"o": [
+"Amazon Connect",
+"Amazon Lex alone",
+"Amazon Chime SDK",
+"Amazon WorkSpaces"
+],
+"a": [
+0
+],
+"e": "Amazon Connect is an omnichannel cloud contact center."
+},
+{
+"d": 3,
+"t": "Developer tools",
+"q": "Which service compiles source code, runs tests and produces deployable artifacts, scaling automatically with no build servers to manage?",
+"o": [
+"AWS CodeBuild",
+"AWS CodeDeploy",
+"AWS CodePipeline",
+"AWS CloudFormation"
+],
+"a": [
+0
+],
+"e": "CodeBuild is a fully managed continuous integration build service."
+},
+{
+"d": 3,
+"t": "Developer tools",
+"q": "Which service automates software deployments to EC2, on-premises servers, Lambda and ECS?",
+"o": [
+"AWS CodeDeploy",
+"AWS CodeBuild",
+"AWS CodeArtifact",
+"Amazon ECR"
+],
+"a": [
+0
+],
+"e": "CodeDeploy automates application deployments with rolling or blue/green strategies."
+},
+{
+"d": 3,
+"t": "Developer tools",
+"q": "Which service automates the build, test and deploy phases of a release process every time code changes (continuous delivery)?",
+"o": [
+"AWS CodePipeline",
+"AWS CodeBuild only",
+"AWS X-Ray",
+"Amazon Inspector"
+],
+"a": [
+0
+],
+"e": "CodePipeline orchestrates CI/CD stages across source, build, test and deploy."
+},
+{
+"d": 3,
+"t": "Developer tools",
+"q": "A developer needs to trace requests through a distributed microservices application to find performance bottlenecks. Which service should they use?",
+"o": [
+"AWS X-Ray",
+"AWS CloudTrail",
+"AWS Config",
+"Amazon Inspector"
+],
+"a": [
+0
+],
+"e": "X-Ray provides distributed tracing and a service map that shows where latency and errors occur."
+},
+{
+"d": 3,
+"t": "Developer tools",
+"q": "Which service provides a browser-based shell with the AWS CLI preinstalled and already authenticated with your console credentials?",
+"o": [
+"AWS CloudShell",
+"AWS Systems Manager Run Command",
+"Amazon WorkSpaces",
+"AWS Cloud Map"
+],
+"a": [
+0
+],
+"e": "CloudShell is a free, browser-based shell from the console."
+},
+{
+"d": 3,
+"t": "Developer tools",
+"q": "A company wants to store and share software packages such as npm, Maven and PyPI artifacts privately. Which service should it use?",
+"o": [
+"AWS CodeArtifact",
+"Amazon ECR",
+"Amazon S3 Glacier",
+"AWS CodeDeploy"
+],
+"a": [
+0
+],
+"e": "CodeArtifact is a managed artifact repository for software packages."
+},
+{
+"d": 3,
+"t": "Infrastructure as code",
+"q": "Which service lets you model and provision AWS resources using JSON or YAML templates, treating infrastructure as code?",
+"o": [
+"AWS CloudFormation",
+"AWS Config",
+"AWS Systems Manager",
+"AWS OpsWorks"
+],
+"a": [
+0
+],
+"e": "CloudFormation provisions resources as stacks from templates."
+},
+{
+"d": 3,
+"t": "Infrastructure as code",
+"q": "A developer prefers to define AWS infrastructure in TypeScript or Python instead of YAML. Which tool should they use?",
+"o": [
+"AWS Cloud Development Kit (AWS CDK)",
+"AWS CloudShell",
+"AWS Elastic Beanstalk",
+"AWS Amplify Hosting"
+],
+"a": [
+0
+],
+"e": "The AWS CDK lets you define infrastructure in programming languages and synthesizes CloudFormation templates."
+},
+{
+"d": 3,
+"t": "Management tools",
+"q": "Which service gives operators a unified way to view operational data, patch instances, run commands remotely and manage configurations across EC2 and on-premises servers?",
+"o": [
+"AWS Systems Manager",
+"AWS Config",
+"AWS Trusted Advisor",
+"Amazon Inspector"
+],
+"a": [
+0
+],
+"e": "Systems Manager includes Patch Manager, Run Command, Session Manager, Parameter Store and more."
+},
+{
+"d": 3,
+"t": "Management tools",
+"q": "Which service collects metrics, sets alarms and creates dashboards to monitor AWS resources and applications?",
+"o": [
+"Amazon CloudWatch",
+"AWS CloudTrail",
+"AWS Config",
+"AWS Artifact"
+],
+"a": [
+0
+],
+"e": "CloudWatch is the monitoring and observability service."
+},
+{
+"d": 3,
+"t": "Management tools",
+"q": "An administrator wants to be notified when an EC2 instance's CPU utilization exceeds 80% for 10 minutes. What should they configure?",
+"o": [
+"A CloudWatch alarm that sends an SNS notification",
+"A CloudTrail trail",
+"An IAM policy",
+"An S3 Lifecycle rule"
+],
+"a": [
+0
+],
+"e": "CloudWatch alarms watch metrics and can notify via SNS or trigger Auto Scaling actions."
+},
+{
+"d": 3,
+"t": "Management tools",
+"q": "Which TWO are ways to access and manage AWS services? (Choose TWO.)",
+"o": [
+"AWS Management Console",
+"AWS Command Line Interface (AWS CLI)",
+"Telnet to AWS data centers",
+"Physical access to AWS servers",
+"Fax"
+],
+"a": [
+0,
+1
+],
+"e": "You can use the Console, CLI, SDKs, APIs and infrastructure as code tools."
+},
+{
+"d": 3,
+"t": "Management tools",
+"q": "A developer wants to call AWS services from a Java application. What should they use?",
+"o": [
+"AWS SDK for Java",
+"AWS Management Console",
+"AWS Artifact",
+"AWS Marketplace"
+],
+"a": [
+0
+],
+"e": "AWS SDKs provide language-specific APIs for AWS services."
+},
+{
+"d": 3,
+"t": "Management tools",
+"q": "Which service helps a company view and manage service quotas, such as the maximum number of EC2 vCPUs, and request increases?",
+"o": [
+"Service Quotas",
+"AWS Budgets",
+"AWS Config",
+"Amazon Inspector"
+],
+"a": [
+0
+],
+"e": "The Service Quotas console centralizes quotas and increase requests."
+}
+]
