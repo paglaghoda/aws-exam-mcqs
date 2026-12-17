@@ -1,4 +1,4 @@
-# Cloud Practitioner practice exams
+# AWS practice exams (Cloud Practitioner + Solutions Architect)
 
 500 original multiple-choice questions for the AWS Certified Cloud Practitioner (CLF-C02) exam, served as a static site.
 
@@ -25,15 +25,16 @@ Progress and history are stored in the browser (localStorage).
 ## Project layout
 
 ```
-questions/b01..b09.json   source question bank (edit these)
-scripts/build.py          validates the bank and writes public/questions.json
+questions/clf/*.json      Cloud Practitioner bank (edit these)
+questions/saa/*.json      Solutions Architect bank (SAA-C03, CSE3016 CAT 1 sessions)
+scripts/build.py          validates the bank and writes public/clf.json and public/saa.json
 public/                   the static site that Vercel serves
 vercel.json               tells Vercel to serve public/ with no build step
 ```
 
 Question format: `{"d": domain 1-4, "t": topic, "q": question, "o": [options], "a": [correct option indexes], "e": explanation}`. Multi-answer questions must contain `(Choose TWO.)`.
 
-After editing questions, run `python3 scripts/build.py` and commit `public/questions.json`.
+After editing questions, run `python3 scripts/build.py` and commit the generated JSON files.
 
 ## Deploy on Vercel
 
