@@ -2,11 +2,13 @@
 (function () {
   "use strict";
 
-  const KEY = "clf-practice-v1";
+  const SUBJ_KEY = "exam-subject";
+  let SUBJ = "clf";
+  try { SUBJ = localStorage.getItem(SUBJ_KEY) || "clf"; } catch (e) {}
+  if (!["clf", "saa"].includes(SUBJ)) SUBJ = "clf";
+  let KEY = SUBJ + "-practice-v1";
   const EXAM_SIZE = 65;
-  const EXAM_MINUTES = 90;
-  // CLF-C02 weights: 24 / 30 / 34 / 12 percent of 65 questions
-  const EXAM_SPLIT = { 1: 16, 2: 19, 3: 22, 4: 8 };
+  let EXAM_MINUTES = 90, EXAM_SPLIT = { 1: 16, 2: 19, 3: 22, 4: 8 }, PASS = 700, WEIGHTS = {};
   const DCOLOR = { 1: "var(--d1)", 2: "var(--d2)", 3: "var(--d3)", 4: "var(--d4)" };
   const LETTERS = "ABCDE";
 
@@ -73,7 +75,7 @@
       const pool = qs.filter((q) => q.d === d);
       const done = pool.filter((q) => S.seen[q.id]).length;
       const ok = pool.filter((q) => S.seen[q.id] && S.seen[q.id].last).length;
-      const pct = { 1: 24, 2: 30, 3: 34, 4: 12 }[d];
+      const pct = WEIGHTS[d];
       return `<div class="card mode">
         <h3><span class="dot" style="background:${DCOLOR[d]}"></span>${esc(domName(d))}</h3>
         <p>${pool.length} questions · ${pct}% of the exam<br>${done} attempted · ${ok} correct last time</p>
@@ -85,8 +87,9 @@
     app.innerHTML = `
       <section class="hero">
         <div>
-          <h1>Cloud Practitioner practice exams</h1>
-          <p class="muted" style="margin:0">500 original CLF-C02 style questions: scenario, direct and "choose two" questions, each with an explanation.</p>
+          <div class="row" style="margin-bottom:10px">${["clf", "saa"].map((k) => `<button class="${k === SUBJ ? "" : "ghost"}" data-subj="${k}">${k === "clf" ? "Cloud Practitioner" : "Solutions Architect"}</button>`).join("")}</div>
+          <h1>${esc(DATA.name)} practice exams</h1>
+          <p class="muted" style="margin:0">${qs.length} original ${esc(DATA.code)} style questions: scenario, direct and "choose two" questions, each with an explanation.</p>
         </div>
         <div class="facts">
           <div class="fact"><b>${seen}/${qs.length}</b><span>attempted</span></div>
@@ -100,7 +103,7 @@
       <div class="grid g2">
         <div class="card mode">
           <h3>Full mock exam</h3>
-          <p>65 questions in 90 minutes, weighted like the real exam (16 / 19 / 22 / 8 by domain). No feedback until you submit. Questions you haven't seen come first, so 8 exams cover the whole bank.</p>
+          <p>65 questions in ${EXAM_MINUTES} minutes, weighted like the real exam (${[1, 2, 3, 4].map((d) => EXAM_SPLIT[d]).join(" / ")} by domain), pass mark ${PASS}. No feedback until you submit. Questions you haven't seen come first.</p>
           <div class="row"><button id="mock">Start mock exam</button></div>
         </div>
         <div class="card mode">
@@ -132,6 +135,7 @@
     };
     $("quick").onclick = () => newSession("practice", pick(qs, +$("qqn").value), null, "Quick quiz");
     $("mist").onclick = () => newSession("practice", shuffle(qs.filter((q) => status(q.id) === "wrong")), null, "Mistake review");
+    app.querySelectorAll("[data-subj]").forEach((b) => (b.onclick = () => switchSubject(b.dataset.subj)));
     if (active) {
       $("resume").onclick = () => (location.hash = "#/session");
       $("discard").onclick = () => { S.active = null; save(); render(); };
@@ -336,7 +340,7 @@
     const A = S.active;
     if (!A || !A.submitted) { location.hash = "#/"; return; }
     const R = A.result;
-    const pass = A.mode === "exam" ? R.scaled >= 700 : R.pct >= 70;
+    const pass = A.mode === "exam" ? R.scaled >= PASS : R.pct >= 70;
     const filter = sessionStorage.getItem("clf-filter") || "wrong";
     const items = A.ids.filter((id) => A.mode === "exam" || A.revealed[id]).map((id, i) => ({ id, i, q: BYID[id], ch: A.answers[id] || [] }))
       .filter((x) => filter === "all" || (filter === "wrong" ? !sameSet(x.ch, x.q.a) : A.flags[x.id]));
@@ -345,7 +349,7 @@
         <div class="row spread" style="align-items:flex-end">
           <div>
             <div class="muted small">${esc(A.label)} · ${Math.round((A.end - A.start) / 60000)} min</div>
-            ${A.mode === "exam" ? `<div class="score ${pass ? "pass" : "fail"}">${R.scaled}</div><div class="muted small">estimated scaled score (pass mark 700)</div>`
+            ${A.mode === "exam" ? `<div class="score ${pass ? "pass" : "fail"}">${R.scaled}</div><div class="muted small">estimated scaled score (pass mark ${PASS})</div>`
               : `<div class="score ${pass ? "pass" : "fail"}">${R.pct}%</div>`}
           </div>
           <div style="text-align:right"><b style="font-size:20px">${R.correct} / ${R.total} correct</b><div class="${pass ? "pass" : "fail"}"><b>${pass ? "Passing level" : "Below passing level"}</b></div></div>
@@ -420,8 +424,24 @@
     applyTheme(t); localStorage.setItem(themeKey, t);
   };
 
-  fetch("questions.json").then((r) => r.json()).then((d) => {
-    DATA = d; d.questions.forEach((q) => (BYID[q.id] = q));
+  function loadSubject(k) {
+    return fetch(k + ".json").then((r) => r.json()).then((d) => {
+      SUBJ = k; KEY = k + "-practice-v1"; DATA = d; BYID = {};
+      d.questions.forEach((q) => (BYID[q.id] = q));
+      EXAM_MINUTES = d.minutes; EXAM_SPLIT = d.split; PASS = d.pass; WEIGHTS = d.weights;
+      S = load();
+      try { localStorage.setItem(SUBJ_KEY, k); } catch (e) {}
+      document.querySelector(".brand strong").textContent = d.name;
+      document.querySelector(".brand small").textContent = d.code + " practice";
+      document.title = d.name + " Practice Exams";
+    });
+  }
+  function switchSubject(k) {
+    if (k === SUBJ) return;
+    app.innerHTML = `<p class="muted center">Loading questions…</p>`;
+    loadSubject(k).then(() => { if (location.hash && location.hash !== "#/") location.hash = "#/"; else render(); });
+  }
+  loadSubject(SUBJ).then(() => {
     window.addEventListener("hashchange", render);
     render();
   }).catch(() => { app.innerHTML = `<p class="center">Could not load questions. Refresh the page to try again.</p>`; });
