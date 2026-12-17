@@ -1,15 +1,15 @@
 # AWS practice exams (Cloud Practitioner + Solutions Architect)
 
-538 original multiple-choice questions for the AWS Certified Cloud Practitioner (CLF-C02) exam, served as a static site.
+541 original multiple-choice questions for the AWS Certified Cloud Practitioner (CLF-C02) exam, served as a static site.
 
 ## What's inside
 
 | Domain | Exam weight | Questions |
 |---|---|---|
-| 1. Cloud Concepts | 24% | 127 |
-| 2. Security and Compliance | 30% | 151 |
-| 3. Cloud Technology and Services | 34% | 199 |
-| 4. Billing, Pricing, and Support | 12% | 61 |
+| 1. Cloud Concepts | 24% | 129 |
+| 2. Security and Compliance | 30% | 154 |
+| 3. Cloud Technology and Services | 34% | 196 |
+| 4. Billing, Pricing, and Support | 12% | 62 |
 
 Scenario, direct and "Choose TWO" (multiple-response) questions, each with an explanation. Answer options are shuffled every time.
 
